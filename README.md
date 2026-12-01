@@ -33,6 +33,14 @@ The stack reflects my tools, preferences, and ways of working. It is not a ready
 - [`adversarial-review`](skills/adversarial-review/SKILL.md) — inspect changes and designs for bugs, security issues, and weak assumptions.
 - [`modernize`](skills/modernize/SKILL.md) — bring an older pull request up to date.
 
+#### Review and collaboration
+
+- [`council`](skills/council/SKILL.md) — request parallel review or feedback from delegated models.
+
+#### Workflow improvement
+
+- [`skill-opportunities`](skills/skill-opportunities/SKILL.md) — spot recurring prompts or workflows that may merit a reusable skill.
+
 #### Writing and explanation
 
 - [`technical-writing`](skills/technical-writing/SKILL.md) — write and revise documentation and other technical prose.

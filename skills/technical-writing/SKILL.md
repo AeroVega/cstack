@@ -1,7 +1,7 @@
 ---
 name: technical-writing
 disable-model-invocation: false
-description: "Use when writing, editing, or reviewing prose, documentation, instructions, reports, or technical explanations, including requests to unslop, sound natural, remove AI tells, or make writing clear and direct."
+description: "Use when writing or revising prose artifacts such as documentation, instructions, reports, or written explanations, including requests to unslop or make writing clear and direct. For tracing and explaining how a codebase works, use technical-explanation."
 ---
 
 # Technical Writing
