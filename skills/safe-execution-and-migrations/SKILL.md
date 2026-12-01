@@ -1,5 +1,6 @@
 ---
 name: safe-execution-and-migrations
+disable-model-invocation: false
 description: "Use when changing an API, schema, data, deployment, shared state, or other multi-step process where compatibility, interruptions, retries, or recovery affect the work."
 ---
 

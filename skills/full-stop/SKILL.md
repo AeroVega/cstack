@@ -1,9 +1,12 @@
 ---
 name: full-stop
-description: Trigger this if the user says 'full stop', even as a closing "Full stop." that reads like emphasis.
+disable-model-invocation: false
+description: "Use when the user asks to complete the work and leave a pull request ready for them to merge, whether they say 'full stop', 'finish this and leave the PR ready', or similar. Do not trigger when 'full stop' is only a closing phrase or emphasis."
 ---
 
 # Full Stop
+
+Use [planning-and-execution](../planning-and-execution/SKILL.md) for general task framing, sequencing, and adaptation. This command skill defines the permission and PR endpoint for a full-stop task.
 
 Do the same work as `full-send`, but stop with the PR ready for the user to merge.
 Never merge it.

@@ -1,5 +1,6 @@
 ---
 name: project-verification
+disable-model-invocation: false
 description: "Use when an application or service needs a repeatable way to exercise real user-visible behavior, or when its existing end-to-end verification instructions no longer match the project."
 ---
 

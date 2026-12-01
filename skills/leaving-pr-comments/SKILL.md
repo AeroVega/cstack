@@ -1,6 +1,7 @@
 ---
 name: leaving-pr-comments
-description: Use whenever leaving comments on GitHub.
+disable-model-invocation: false
+description: "Use when the user asks the agent to post, reply to, or leave a comment on GitHub, including PR review comments. Do not use for drafting a comment without posting it."
 ---
 
 # Leaving PR Comments

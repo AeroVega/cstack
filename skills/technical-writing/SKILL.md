@@ -1,5 +1,6 @@
 ---
 name: technical-writing
+disable-model-invocation: false
 description: "Use when writing, editing, or reviewing prose, documentation, instructions, reports, or technical explanations, including requests to unslop, sound natural, remove AI tells, or make writing clear and direct."
 ---
 
@@ -19,11 +20,7 @@ On the edit pass, remove repeated claims and vague modifiers. Replace abstract w
 
 ## Unslop a draft
 
-When the user asks to unslop writing, preserve its meaning, evidence, intended audience, and the author's voice. Inspect the whole draft before editing. Remove unsupported claims and vague attributions, or replace them with specific evidence when available. Do not turn uncertainty into certainty.
-
-Look for stock transitions, inflated verbs, repeated sentence patterns, synonym switching, decorative headings, and conclusions that add no information. Replace vague claims with concrete actions or results. For example, change "enhances the developer experience" to the actual improvement, such as "reports the file and line that failed validation", only when the evidence supports it.
-
-Use ordinary words, active verbs, and sentence case. Split a sentence when it carries multiple unrelated ideas, but keep conditions and qualifications needed for accuracy. Avoid imposing a single punctuation or sentence-length rule when it would damage the author's style. Read the result for tone and missing meaning before presenting it.
+When the user asks to remove AI writing patterns, follow [unslop](../unslop/SKILL.md) for its detailed editing rules. This skill still governs document structure, evidence checks, audience, and preserving the author's meaning and voice.
 
 ## Edit without changing the claim
 

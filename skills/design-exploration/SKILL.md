@@ -1,9 +1,12 @@
 ---
 name: design-exploration
+disable-model-invocation: false
 description: "Use when an interaction, product feature, or technical approach is uncertain and comparing alternatives, sketches, or a focused prototype would help choose a direction."
 ---
 
 # Design Exploration
+
+This skill owns product and interaction choices that benefit from comparing experiences, sketches, or prototypes. It does not define module boundaries, APIs, data structures, or implementation architecture; use [engineering-design](../engineering-design/SKILL.md) for those decisions.
 
 Frame the user need, constraints, success criteria, and decision that the exploration must resolve. Inspect existing patterns first. Generate distinct alternatives only where a meaningful decision remains; make each small enough to compare.
 

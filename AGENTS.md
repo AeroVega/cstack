@@ -24,6 +24,12 @@ These rules apply across projects and tasks. Use a matching skill for a conditio
 - Optimize for people who use and maintain the result. Do not add features, controls, or options without a user need.
 - When a correction reveals a recurring failure, prefer a structural safeguard such as a check, type, or script over another broad instruction.
 - Use the matching skill for specialized work such as planning, design, debugging, migrations, review, or verification.
+- When referring to a skill, use its directory name rather than the shared `SKILL.md` filename.
+
+## Project roadmap
+
+- Use `ROADMAP.md` for the project's long-term vision, ambitious ideas, and milestones, ordered by a loose sense of priority without deadlines or step-by-step implementation plans.
+- Keep achieved goals and milestones out of `ROADMAP.md`; remove them when complete.
 
 ## Verification and handoff
 

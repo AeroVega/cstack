@@ -1,5 +1,6 @@
 ---
 name: task-framing
+disable-model-invocation: false
 description: "Use when a plan or design needs to be questioned, challenged, clarified, or stress-tested through discussion, including grill-me and grill-with-docs, or when preparing a concise handoff."
 ---
 

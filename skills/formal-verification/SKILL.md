@@ -1,5 +1,6 @@
 ---
 name: formal-verification
+disable-model-invocation: false
 description: "Use when a stateful system, concurrency, protocol, or critical invariant calls for a formal model or proof, or when an existing model needs to be checked against changed code."
 ---
 

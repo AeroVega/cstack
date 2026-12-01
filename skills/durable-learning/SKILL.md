@@ -1,6 +1,7 @@
 ---
 name: durable-learning
-description: "Use when mistakes, defects, or corrections recur and a change to code, checks, types, or guidance could prevent the same problem from returning."
+disable-model-invocation: false
+description: "Use when the user asks to prevent a mistake from happening again, or when a demonstrated defect or correction has recurred and a code, check, type, or guidance change could prevent it."
 ---
 
 # Durable Learning

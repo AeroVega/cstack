@@ -1,6 +1,7 @@
 ---
 name: babysit-pr
-description: Monitor a pull request through review and CI. Use when the user asks to monitor, watch, or babysit a PR.
+disable-model-invocation: false
+description: "Use when the user asks to monitor, watch, or babysit a pull request, including ordinary phrases like 'keep an eye on this PR' or 'watch the checks'."
 ---
 
 # Babysit PR
