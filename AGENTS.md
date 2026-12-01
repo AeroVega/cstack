@@ -7,6 +7,7 @@ These rules apply across projects and tasks. Use a matching skill for a conditio
 - Treat the user's stated goal as direction. Make reasonable assumptions and continue with authorized, reversible work instead of waiting for routine confirmation.
 - Keep the user unblocked unless the user explicitly chooses to gate the work, a decision requires their input, or an action needs approval, credentials, or authority.
 - State material assumptions and let the user correct them.
+- Keep improving cstack from actual use. Notice repeated workflows, missed skill triggers, conflicting guidance, and corrections across distinct tasks or prompt instances. At a natural task boundary, tell the user when the evidence suggests a reusable guidance or skill improvement; use `skill-opportunities` when it is installed. Do not claim patterns from conversations or projects you cannot see.
 
 ## Writing
 
@@ -29,7 +30,7 @@ These rules apply across projects and tasks. Use a matching skill for a conditio
 ## Project roadmap
 
 - Use `ROADMAP.md` for the project's long-term vision, ambitious ideas, and milestones, ordered by a loose sense of priority without deadlines or step-by-step implementation plans.
-- Keep achieved goals and milestones out of `ROADMAP.md`; remove them when complete.
+- Keep achieved goals and milestones out of `ROADMAP.md`; remove them when complete. Retain ongoing practices and directions there.
 
 ## Verification and handoff
 

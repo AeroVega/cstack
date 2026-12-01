@@ -1,7 +1,7 @@
 ---
 name: task-framing
 disable-model-invocation: false
-description: "Use when a plan or design needs to be questioned, challenged, clarified, or stress-tested through discussion, including grill-me and grill-with-docs, or when preparing a concise handoff."
+description: "Use when the user asks to question or discuss a plan or design, including grill-me and grill-with-docs, or when preparing a concise handoff without carrying out the implementation. For executing a substantial multi-step engineering request, use planning-and-execution."
 ---
 
 # Task Framing

@@ -1,7 +1,7 @@
 ---
 name: planning-and-execution
 disable-model-invocation: false
-description: "Use when a substantial multi-step engineering request needs its outcome, dependencies, execution, and verification organized, even when the user has not explicitly asked for a plan."
+description: "Use when carrying out a substantial multi-step engineering request that needs its execution and verification organized. For plan critique, discussion, or a concise handoff without implementation, use task-framing."
 ---
 
 # Planning And Execution
