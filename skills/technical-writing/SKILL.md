@@ -5,9 +5,9 @@ description: "Use when writing, editing, or reviewing prose, documentation, inst
 
 # Technical Writing
 
-Identify the reader's task and choose a structure suited to it: instructions, explanation, reference, or decision record. Lead with the outcome and use concrete, accurate language. Separate facts, assumptions, and unresolved decisions; verify commands and claims where feasible.
+Follow the always-on writing rules in `AGENTS.md`. Use this skill for document structure, evidence checks, and editing steps. Identify the reader's task and choose a structure suited to it: instructions, explanation, reference, or decision record. Lead with the outcome. Separate facts, assumptions, and unresolved decisions. Verify commands and claims where feasible.
 
-Use short sentences and consistent terminology. Remove filler, repetition, unsupported claims, and artificial phrasing while preserving the author's voice and necessary detail. Keep procedures ordered and actionable. Respect existing project style, accessibility, and documentation conventions.
+Keep procedures ordered and actionable. Respect project style, accessibility, and documentation conventions.
 
 ## Choose the document's job
 
