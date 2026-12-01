@@ -61,22 +61,30 @@ def marker_block(text: str, name: str) -> str:
     return text[text.index(start): text.index(end) + len(end)]
 
 
-def replace_block(text: str, name: str, block: str | None) -> str:
+def guidance_layout(text: str) -> dict[str, str | int]:
+    newline = "\r\n" if "\r\n" in text else "\n"
+    prefix_newlines = 1 if not text or text.endswith(newline) else 2
+    return {"newline": newline, "prefix_newlines": prefix_newlines}
+
+
+def replace_block(text: str, name: str, block: str | None,
+                  layout: dict[str, str | int] | None = None) -> str:
     start = f"<!-- {MARKER}:{name}:start -->"
     end = f"<!-- {MARKER}:{name}:end -->"
-    newline = "\r\n" if "\r\n" in text else "\n"
+    newline = str((layout or guidance_layout(text))["newline"])
     current = marker_block(text, name)
     if current:
         before, remainder = text.split(current, 1)
         after = remainder
         if block:
             return before + block + after
-        # Remove only the managed block and one adjacent newline.
-        if after.startswith("\r\n"):
-            after = after[2:]
-        elif after.startswith("\n"):
-            after = after[1:]
-        return before.rstrip("\r\n") + (newline if before.endswith(("\n", "\r")) and after else "") + after
+        prefix_newlines = int((layout or guidance_layout(text))["prefix_newlines"])
+        for _ in range(prefix_newlines):
+            if before.endswith(newline):
+                before = before[:-len(newline)]
+        if after.startswith(newline):
+            after = after[len(newline):]
+        return before + after
     if not block:
         return text
     separator = "" if not text or text.endswith(("\n", "\r")) else newline
@@ -178,11 +186,12 @@ def build_desired(root: Path, agent: str, skills: list[str], include_guidance: b
 
 
 def prepare(project: Path, root: Path, agent: str, skills: list[str], include_guidance: bool,
-            old: dict[str, Any] | None) -> tuple[dict[str, str | None], dict[str, str]]:
+            old: dict[str, Any] | None) -> tuple[dict[str, str | None], dict[str, str], dict[str, Any]]:
     desired = build_desired(root, agent, skills, include_guidance)
     files: dict[str, str | None] = {}
     old_files = old["files"] if old else {}
     old_guidance = old.get("guidance", {}) if old else {}
+    layouts = dict(old.get("guidance_layout", {})) if old else {}
     new_guidance = {"AGENTS.md": "agents"} if include_guidance else {}
     if include_guidance and agent == "claude":
         new_guidance["CLAUDE.md"] = "claude"
@@ -196,19 +205,23 @@ def prepare(project: Path, root: Path, agent: str, skills: list[str], include_gu
         if existing and (not previous_hash or digest(existing.encode()) != previous_hash):
             raise CstackError(f"managed guidance was edited or is unowned: {rel}; resolve it before updating")
         content = desired.pop(rel).decode("utf-8")
-        newline = "\r\n" if "\r\n" in current else "\n"
+        if rel not in layouts:
+            layouts[rel] = guidance_layout(current)
+        newline = str(layouts[rel]["newline"])
         new_block = guidance_block(name, content, newline)
         files[rel] = replace_block(current, name, new_block).encode("utf-8").hex()
         old_guidance.pop(rel, None)
 
     # Removed guidance is removed only if its exact managed block is unchanged.
-    for rel, block_name in old_guidance.items():
+    for rel in old_guidance:
+        block_name = "agents" if rel == "AGENTS.md" else "claude"
         destination = safe_target(project, rel)
         current = destination.read_bytes().decode("utf-8") if destination.exists() else ""
         existing = marker_block(current, block_name)
         if not existing or digest(existing.encode()) != old["guidance"][rel]:
             raise CstackError(f"managed guidance was edited or is missing: {rel}; resolve it before updating")
-        stripped = replace_block(current, block_name, None)
+        layout = layouts.pop(rel, guidance_layout(current))
+        stripped = replace_block(current, block_name, None, layout)
         files[rel] = None if rel in old.get("created_guidance", []) and not stripped.strip() else stripped.encode("utf-8").hex()
 
     desired_hashes = {rel: digest(data) for rel, data in desired.items()}
@@ -229,7 +242,7 @@ def prepare(project: Path, root: Path, agent: str, skills: list[str], include_gu
     for rel in old_files:
         if rel not in desired:
             files[rel] = None
-    return files, desired_hashes
+    return files, desired_hashes, layouts
 
 
 def apply(project: Path, files: dict[str, str | None], manifest: dict[str, Any] | None) -> None:
@@ -273,7 +286,7 @@ def command_install(args: argparse.Namespace) -> None:
     skills = parse_csv(args.skills)
     validate_selection(root, args.agent, skills)
     include_guidance = args.guidance == "agents"
-    files, hashes = prepare(project, root, args.agent, skills, include_guidance, None)
+    files, hashes, layouts = prepare(project, root, args.agent, skills, include_guidance, None)
     guidance_hashes = {}
     created_guidance = [
         rel for rel in ("AGENTS.md", "CLAUDE.md")
@@ -285,7 +298,7 @@ def command_install(args: argparse.Namespace) -> None:
             text = bytes.fromhex(encoded).decode()
             guidance_hashes[rel] = digest(marker_block(text, block_name).encode())
     manifest = {"version": 1, "agent": args.agent, "skills": skills, "include_guidance": include_guidance, "files": hashes,
-                "guidance": guidance_hashes, "created_guidance": created_guidance}
+                "guidance": guidance_hashes, "guidance_layout": layouts, "created_guidance": created_guidance}
     # Install all desired files. No existing destination can be clobbered due to preflight.
     apply(project, files, manifest)
     print(f"Installed cstack into {project} ({args.agent}; skills: {', '.join(skills) or 'none'}).")
@@ -300,7 +313,7 @@ def command_update(args: argparse.Namespace) -> None:
     skills = parse_csv(args.skills) if args.skills is not None else old["skills"]
     include_guidance = args.guidance == "agents" if args.guidance else old.get("include_guidance", True)
     validate_selection(root, agent, skills)
-    changes, hashes = prepare(project, root, agent, skills, include_guidance, old)
+    changes, hashes, layouts = prepare(project, root, agent, skills, include_guidance, old)
     guidance_hashes = {}
     for rel, encoded in changes.items():
         if rel in ("AGENTS.md", "CLAUDE.md") and encoded is not None:
@@ -321,7 +334,7 @@ def command_update(args: argparse.Namespace) -> None:
         if rel in ("AGENTS.md", "CLAUDE.md") and encoded is None and rel in created_guidance:
             created_guidance.remove(rel)
     manifest = {"version": 1, "agent": agent, "skills": skills, "include_guidance": include_guidance, "files": hashes,
-                "guidance": guidance_hashes, "created_guidance": created_guidance}
+                "guidance": guidance_hashes, "guidance_layout": layouts, "created_guidance": created_guidance}
     apply(project, changes, manifest)
     print(f"Updated cstack in {project} ({agent}; skills: {', '.join(skills) or 'none'}).")
 
@@ -344,7 +357,8 @@ def command_remove(args: argparse.Namespace) -> None:
         block = marker_block(text, name)
         if not block or digest(block.encode()) != expected:
             raise CstackError(f"managed guidance was edited or is missing: {rel}; resolve it before removal")
-        stripped = replace_block(text, name, None)
+        layout = old.get("guidance_layout", {}).get(rel, guidance_layout(text))
+        stripped = replace_block(text, name, None, layout)
         changes[rel] = None if rel in old.get("created_guidance", []) and not stripped.strip() else stripped.encode().hex()
     apply(project, changes, None)
     print(f"Removed cstack-managed content from {project}.")
