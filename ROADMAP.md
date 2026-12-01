@@ -10,7 +10,6 @@ cstack is customized to me. Any public use is incidental; other people should ex
 
 ## Priorities
 
-1. **Install and maintain cstack safely across my projects.** Add a way to select the guidance and skills a project needs, install them alongside existing instructions, and update or remove cstack-managed content without overwriting local project decisions or affecting other projects.
-2. **Make cstack work consistently with the agent tools I use.** Keep the shared guidance and skill discovery compatible across those tools, document meaningful differences, and check that skills are available where I expect to use them.
-3. **Improve the stack from actual use.** Use repeated friction, missed skill triggers, conflicting instructions, and corrections as evidence for refining, combining, or removing guidance and skills. Keep the collection focused on workflows that help across my projects.
-4. **Preserve clear agent credit in pull requests.** Make PRs identify agent-authored work, whether an agent produced the full change or contributed alongside me or others.
+1. **Make cstack work consistently with the agent tools I use.** Keep the shared guidance and skill discovery compatible across those tools, document meaningful differences, and check that skills are available where I expect to use them.
+2. **Improve the stack from actual use.** Use repeated friction, missed skill triggers, conflicting instructions, and corrections as evidence for refining, combining, or removing guidance and skills. Keep the collection focused on workflows that help across my projects.
+3. **Preserve clear agent credit in pull requests.** Make PRs identify agent-authored work, whether an agent produced the full change or contributed alongside me or others.

@@ -52,12 +52,19 @@ The stack reflects my tools, preferences, and ways of working. It is not a ready
 
 The installer adds cstack's `AGENTS.md` guidance as a marked section, copies the selected skill directories, and records ownership in `.cstack/manifest.json`. Existing text in project instruction files stays outside the managed section.
 
+The shared skill format is `SKILL.md` with `name` and `description` frontmatter. Codex discovers project skills under `.agents/skills/`; Claude Code discovers them under `.claude/skills/`. Claude Code can also read `AGENTS.md`, but cstack adds a `CLAUDE.md` import for the shared guidance.
+
+Files under a skill's `agents/` directory, such as `openai.yaml`, provide Codex-specific metadata. Keep the workflow itself in `SKILL.md` when both tools should use it.
+
 ```powershell
 py C:\path\to\cstack\scripts\cstack.py list
 py C:\path\to\cstack\scripts\cstack.py install C:\path\to\project --agent codex --skills engineering-design,verification-and-testing
+py C:\path\to\cstack\scripts\cstack.py check C:\path\to\project
 ```
 
-Use `--agent claude` to copy skills into `.claude/skills/` and add a managed `@AGENTS.md` reference to `CLAUDE.md`. The default `codex` target uses `.agents/skills/`. Omit `--skills` to install guidance only, or use `--guidance none` to install skills without shared guidance. Skill names can be comma separated or supplied as separate arguments.
+Use `--agent claude` to copy skills into `.claude/skills/` and add a managed `@AGENTS.md` reference to `CLAUDE.md`. The default `codex` target uses `.agents/skills/`. `check` verifies the selected skill files are present in the target agent's skill directory and still match the installation manifest. It does not start an agent session, so use the target tool to confirm it discovers a newly installed skill.
+
+Omit `--skills` to install guidance only, or use `--guidance none` to install skills without shared guidance. Skill names can be comma separated or supplied as separate arguments.
 
 Update the managed guidance and skills from the current cstack checkout, optionally changing the skill selection:
 

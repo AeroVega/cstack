@@ -107,6 +107,47 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(managed.read_text(encoding="utf-8"), "local edit\n")
         self.assertTrue((project / ".cstack" / "manifest.json").is_file())
 
+    def test_check_confirms_skills_in_each_agent_directory(self) -> None:
+        for agent, skill_dir in (("codex", ".agents/skills"), ("claude", ".claude/skills")):
+            with self.subTest(agent=agent):
+                project = self.root / f"{agent}-check-project"
+                project.mkdir()
+                self.run_cli("install", project, "--agent", agent, "--skills", "engineering-design")
+
+                result = self.run_cli("check", project)
+
+                self.assertIn(f"({agent}; skills: engineering-design)", result.stdout)
+                self.assertTrue((project / skill_dir / "engineering-design" / "SKILL.md").is_file())
+
+    def test_check_detects_an_edited_managed_skill(self) -> None:
+        project = self.root / "edited-check-project"
+        project.mkdir()
+        self.run_cli("install", project, "--skills", "engineering-design")
+        managed = project / ".agents" / "skills" / "engineering-design" / "SKILL.md"
+        managed.write_text("local edit\n", encoding="utf-8")
+
+        result = self.run_cli("check", project, expected=1)
+
+        self.assertIn("differs from the manifest", result.stderr)
+
+    def test_check_detects_edited_managed_guidance(self) -> None:
+        project = self.root / "edited-guidance-check-project"
+        project.mkdir()
+        self.run_cli("install", project, "--skills", "engineering-design")
+        agents = project / "AGENTS.md"
+        current = agents.read_text(encoding="utf-8")
+        agents.write_text(
+            current.replace(
+                "<!-- cstack-managed:agents:end -->",
+                "local edit\n<!-- cstack-managed:agents:end -->",
+            ),
+            encoding="utf-8",
+        )
+
+        result = self.run_cli("check", project, expected=1)
+
+        self.assertIn("managed guidance is missing or differs", result.stderr)
+
     def test_install_collision_leaves_project_guidance_untouched(self) -> None:
         project = self.root / "collision-project"
         custom = project / ".agents" / "skills" / "engineering-design" / "SKILL.md"
