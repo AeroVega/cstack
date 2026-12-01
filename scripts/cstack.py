@@ -372,10 +372,57 @@ def command_list(_: argparse.Namespace) -> None:
             print(item.name)
 
 
+def command_check(args: argparse.Namespace) -> None:
+    """Check that an installed selection is intact and in its agent's skill directory."""
+    project = checked_project(args.project)
+    manifest = load_manifest(project)
+    agent = manifest.get("agent")
+    skills = manifest.get("skills")
+    files = manifest.get("files")
+    valid_agent = isinstance(agent, str) and agent in AGENT_SKILL_DIRS
+    if not valid_agent or not isinstance(skills, list) or not isinstance(files, dict):
+        raise CstackError("invalid installation manifest: expected a supported agent, skills, and files")
+
+    skill_base = AGENT_SKILL_DIRS[agent]
+    for skill in skills:
+        if not isinstance(skill, str) or not skill:
+            raise CstackError("invalid installation manifest: skill names must be non-empty strings")
+        skill_file = f"{skill_base}/{skill}/SKILL.md"
+        if skill_file not in files:
+            raise CstackError(f"manifest does not install {skill_file}")
+
+    for rel, expected in files.items():
+        if not isinstance(rel, str) or not isinstance(expected, str):
+            raise CstackError("invalid installation manifest: file paths and hashes must be strings")
+        target = safe_target(project, rel)
+        if not target.is_file():
+            raise CstackError(f"managed file is missing: {rel}")
+        if digest(target.read_bytes()) != expected:
+            raise CstackError(f"managed file differs from the manifest: {rel}")
+
+    guidance = manifest.get("guidance", {})
+    if not isinstance(guidance, dict):
+        raise CstackError("invalid installation manifest: guidance must be a mapping")
+    for rel, expected in guidance.items():
+        if not isinstance(rel, str) or not isinstance(expected, str):
+            raise CstackError("invalid installation manifest: guidance paths and hashes must be strings")
+        target = safe_target(project, rel)
+        text = target.read_bytes().decode("utf-8") if target.is_file() else ""
+        name = "agents" if rel == "AGENTS.md" else "claude"
+        block = marker_block(text, name)
+        if not block or digest(block.encode()) != expected:
+            raise CstackError(f"managed guidance is missing or differs from the manifest: {rel}")
+
+    print(f"Checked cstack in {project} ({agent}; skills: {', '.join(skills) or 'none'}).")
+
+
 def parser() -> argparse.ArgumentParser:
     main = argparse.ArgumentParser(description="Install and maintain cstack guidance and skills in a project.")
     commands = main.add_subparsers(dest="command", required=True)
     commands.add_parser("list", help="list available cstack skills").set_defaults(run=command_list)
+    check = commands.add_parser("check", help="check an installation against its manifest and agent skill directory")
+    check.add_argument("project", help="target project directory")
+    check.set_defaults(run=command_check)
     install = commands.add_parser("install", help="install selected guidance and skills")
     install.add_argument("project", help="target project directory")
     install.add_argument("--agent", choices=sorted(AGENT_SKILL_DIRS), default="codex")
