@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "cstack",
+  "displayName": "cstack",
+  "version": "1.0.0",
+  "description": "A personal collection of focused agent skills and project workflows.",
+  "author": {
+    "name": "Connie Childs",
+    "url": "https://github.com/AeroVega"
+  },
+  "homepage": "https://github.com/AeroVega/cstack",
+  "repository": "https://github.com/AeroVega/cstack",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "skills",
+    "workflows",
+    "agent-guidance"
+  ],
+  "skills": [
+    "./skills/"
+  ]
+}
