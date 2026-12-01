@@ -107,17 +107,51 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(managed.read_text(encoding="utf-8"), "local edit\n")
         self.assertTrue((project / ".cstack" / "manifest.json").is_file())
 
-    def test_check_confirms_skills_in_each_agent_directory(self) -> None:
+    def test_check_confirms_full_skill_catalog_in_each_agent_directory(self) -> None:
+        sources = sorted(
+            path for path in (ROOT / "skills").iterdir()
+            if path.is_dir() and (path / "SKILL.md").is_file()
+        )
+        skill_names = [path.name for path in sources]
         for agent, skill_dir in (("codex", ".agents/skills"), ("claude", ".claude/skills")):
             with self.subTest(agent=agent):
                 project = self.root / f"{agent}-check-project"
                 project.mkdir()
-                self.run_cli("install", project, "--agent", agent, "--skills", "engineering-design")
+                self.run_cli("install", project, "--agent", agent, "--skills", *skill_names)
 
                 result = self.run_cli("check", project)
 
-                self.assertIn(f"({agent}; skills: engineering-design)", result.stdout)
-                self.assertTrue((project / skill_dir / "engineering-design" / "SKILL.md").is_file())
+                self.assertIn(f"({agent}; skills: {', '.join(skill_names)})", result.stdout)
+                for source in sources:
+                    source_files = {
+                        path.relative_to(source).as_posix(): path.read_bytes()
+                        for path in source.rglob("*") if path.is_file()
+                    }
+                    installed = project / skill_dir / source.name
+                    installed_files = {
+                        path.relative_to(installed).as_posix(): path.read_bytes()
+                        for path in installed.rglob("*") if path.is_file()
+                    }
+                    self.assertEqual(installed_files, source_files, f"{agent}: {source.name}")
+
+    def test_skill_catalog_has_shared_discovery_metadata(self) -> None:
+        sources = sorted(
+            path for path in (ROOT / "skills").iterdir()
+            if path.is_dir() and (path / "SKILL.md").is_file()
+        )
+        for source in sources:
+            with self.subTest(skill=source.name):
+                text = (source / "SKILL.md").read_text(encoding="utf-8")
+                self.assertTrue(text.startswith("---\n"), "missing YAML frontmatter")
+                parts = text.split("---", 2)
+                self.assertEqual(len(parts), 3, "frontmatter must have opening and closing delimiters")
+                fields = {}
+                for line in parts[1].splitlines():
+                    if ":" in line:
+                        key, value = line.split(":", 1)
+                        fields[key.strip()] = value.strip().strip("\"'")
+                self.assertEqual(fields.get("name"), source.name)
+                self.assertTrue(fields.get("description"), "missing skill description")
 
     def test_check_detects_an_edited_managed_skill(self) -> None:
         project = self.root / "edited-check-project"
