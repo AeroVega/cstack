@@ -1,0 +1,15 @@
+{
+  "name": "cstack",
+  "description": "A personal collection of agent skills and project workflows.",
+  "owner": {
+    "name": "Connie Childs",
+    "url": "https://github.com/AeroVega"
+  },
+  "plugins": [
+    {
+      "name": "cstack",
+      "source": "./plugins/cstack",
+      "description": "Focused skills and workflows for planning, engineering, verification, writing, and collaboration."
+    }
+  ]
+}

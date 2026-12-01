@@ -19,6 +19,7 @@ STATE_FILE = "manifest.json"
 JOURNAL_FILE = "transaction.json"
 MARKER = "cstack-managed"
 AGENT_SKILL_DIRS = {"codex": ".agents/skills", "claude": ".claude/skills"}
+SKILLS_DIR = Path("plugins/cstack/skills")
 
 
 class CstackError(Exception):
@@ -161,7 +162,7 @@ def checked_project(path: str) -> Path:
 
 
 def validate_selection(root: Path, agent: str, skills: list[str]) -> None:
-    available = {item.name for item in (root / "skills").iterdir() if item.is_dir() and (item / "SKILL.md").is_file()}
+    available = {item.name for item in (root / SKILLS_DIR).iterdir() if item.is_dir() and (item / "SKILL.md").is_file()}
     unknown = sorted(set(skills) - available)
     if unknown:
         raise CstackError("unknown skill(s): " + ", ".join(unknown))
@@ -177,7 +178,7 @@ def build_desired(root: Path, agent: str, skills: list[str], include_guidance: b
         result["CLAUDE.md"] = b"@AGENTS.md\n"
     skill_base = AGENT_SKILL_DIRS[agent]
     for name in skills:
-        source = root / "skills" / name
+        source = root / SKILLS_DIR / name
         for item in sorted(source.rglob("*")):
             if item.is_file():
                 relative = item.relative_to(source).as_posix()
@@ -366,7 +367,7 @@ def command_remove(args: argparse.Namespace) -> None:
 
 def command_list(_: argparse.Namespace) -> None:
     root = source_root()
-    for item in sorted((root / "skills").iterdir()):
+    for item in sorted((root / SKILLS_DIR).iterdir()):
         skill_file = item / "SKILL.md"
         if item.is_dir() and skill_file.is_file():
             print(item.name)

@@ -8,55 +8,58 @@ The stack reflects my tools, preferences, and ways of working. It is not a ready
 
 - [`AGENTS.md`](AGENTS.md) contains always-on guidance for working with me and my projects.
 - [`CLAUDE.md`](CLAUDE.md) is a small Claude Code entry point that refers to the shared guidance.
-- [`skills/`](skills/) contains focused workflows. Each skill lives in a directory with a `SKILL.md` file and is intended to be used when its description matches the task.
+- [`plugins/cstack/skills/`](plugins/cstack/skills/) contains focused workflows. Each skill lives in a directory with a `SKILL.md` file and is intended to be used when its description matches the task.
+- [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) registers the cstack plugin for Claude Code.
 - [`ROADMAP.md`](ROADMAP.md) records the long-term direction for cstack.
 
 ### Skill catalog
 
 #### Planning and design
 
-- [`task-framing`](skills/task-framing/SKILL.md) — clarify, challenge, or stress-test a plan or design.
-- [`planning-and-execution`](skills/planning-and-execution/SKILL.md) — organize substantial work into outcomes, dependencies, execution, and verification.
-- [`design-exploration`](skills/design-exploration/SKILL.md) — compare options when a product or technical direction is uncertain.
-- [`engineering-design`](skills/engineering-design/SKILL.md) — shape module boundaries, interfaces, data structures, and types.
+- [`task-framing`](plugins/cstack/skills/task-framing/SKILL.md) — clarify, challenge, or stress-test a plan or design.
+- [`planning-and-execution`](plugins/cstack/skills/planning-and-execution/SKILL.md) — organize substantial work into outcomes, dependencies, execution, and verification.
+- [`design-exploration`](plugins/cstack/skills/design-exploration/SKILL.md) — compare options when a product or technical direction is uncertain.
+- [`engineering-design`](plugins/cstack/skills/engineering-design/SKILL.md) — shape module boundaries, interfaces, data structures, and types.
 
 #### Building, debugging, and verification
 
-- [`debugging-and-change-impact`](skills/debugging-and-change-impact/SKILL.md) — diagnose unexpected behavior and assess the reach of a change.
-- [`safe-execution-and-migrations`](skills/safe-execution-and-migrations/SKILL.md) — handle changes where compatibility, retries, interruptions, or recovery matter.
-- [`durable-learning`](skills/durable-learning/SKILL.md) — prevent a demonstrated recurring mistake with a lasting correction.
-- [`simplification`](skills/simplification/SKILL.md) — simplify existing code while preserving behavior and contracts.
-- [`verification-and-testing`](skills/verification-and-testing/SKILL.md) — choose and run checks for behavior changes, fixes, and regressions.
-- [`project-verification`](skills/project-verification/SKILL.md) — make repeatable checks for real user-visible application behavior.
-- [`formal-verification`](skills/formal-verification/SKILL.md) — model or prove important state, protocol, or concurrency properties.
-- [`measurement-and-benchmarks`](skills/measurement-and-benchmarks/SKILL.md) — measure and compare performance.
-- [`adversarial-review`](skills/adversarial-review/SKILL.md) — inspect changes and designs for bugs, security issues, and weak assumptions.
-- [`modernize`](skills/modernize/SKILL.md) — bring an older pull request up to date.
+- [`debugging-and-change-impact`](plugins/cstack/skills/debugging-and-change-impact/SKILL.md) — diagnose unexpected behavior and assess the reach of a change.
+- [`safe-execution-and-migrations`](plugins/cstack/skills/safe-execution-and-migrations/SKILL.md) — handle changes where compatibility, retries, interruptions, or recovery matter.
+- [`durable-learning`](plugins/cstack/skills/durable-learning/SKILL.md) — prevent a demonstrated recurring mistake with a lasting correction.
+- [`simplification`](plugins/cstack/skills/simplification/SKILL.md) — simplify existing code while preserving behavior and contracts.
+- [`verification-and-testing`](plugins/cstack/skills/verification-and-testing/SKILL.md) — choose and run checks for behavior changes, fixes, and regressions.
+- [`project-verification`](plugins/cstack/skills/project-verification/SKILL.md) — make repeatable checks for real user-visible application behavior.
+- [`formal-verification`](plugins/cstack/skills/formal-verification/SKILL.md) — model or prove important state, protocol, or concurrency properties.
+- [`measurement-and-benchmarks`](plugins/cstack/skills/measurement-and-benchmarks/SKILL.md) — measure and compare performance.
+- [`adversarial-review`](plugins/cstack/skills/adversarial-review/SKILL.md) — inspect changes and designs for bugs, security issues, and weak assumptions.
+- [`modernize`](plugins/cstack/skills/modernize/SKILL.md) — bring an older pull request up to date.
 
 #### Review and collaboration
 
-- [`council`](skills/council/SKILL.md) — request parallel review or feedback from delegated models.
+- [`council`](plugins/cstack/skills/council/SKILL.md) — request parallel review or feedback from delegated models.
 
 #### Workflow improvement
 
-- [`skill-opportunities`](skills/skill-opportunities/SKILL.md) — spot recurring prompts or workflows that may merit a reusable skill.
+- [`skill-opportunities`](plugins/cstack/skills/skill-opportunities/SKILL.md) — spot recurring prompts or workflows that may merit a reusable skill.
 
 #### Writing and explanation
 
-- [`technical-writing`](skills/technical-writing/SKILL.md) — write and revise documentation and other technical prose.
-- [`technical-explanation`](skills/technical-explanation/SKILL.md) — explain how or why a codebase, subsystem, or change works.
-- [`unslop`](skills/unslop/SKILL.md) — remove canned or AI-sounding phrasing while preserving the original meaning.
+- [`technical-writing`](plugins/cstack/skills/technical-writing/SKILL.md) — write and revise documentation and other technical prose.
+- [`technical-explanation`](plugins/cstack/skills/technical-explanation/SKILL.md) — explain how or why a codebase, subsystem, or change works.
+- [`unslop`](plugins/cstack/skills/unslop/SKILL.md) — remove canned or AI-sounding phrasing while preserving the original meaning.
 
 #### Pull request work
 
-- [`file-pr`](skills/file-pr/SKILL.md) — create or submit a pull request.
-- [`leaving-pr-comments`](skills/leaving-pr-comments/SKILL.md) — post or reply to a GitHub comment.
-- [`takeover`](skills/takeover/SKILL.md) — take over existing work on a pull request, branch, or agent thread.
-- [`babysit-pr`](skills/babysit-pr/SKILL.md) — monitor a pull request and its checks.
-- [`full-stop`](skills/full-stop/SKILL.md) — finish work and leave a pull request ready for me to merge.
-- [`full-send`](skills/full-send/SKILL.md) — take work through a pull request merge when I have asked for that.
+- [`file-pr`](plugins/cstack/skills/file-pr/SKILL.md) — create or submit a pull request.
+- [`leaving-pr-comments`](plugins/cstack/skills/leaving-pr-comments/SKILL.md) — post or reply to a GitHub comment.
+- [`takeover`](plugins/cstack/skills/takeover/SKILL.md) — take over existing work on a pull request, branch, or agent thread.
+- [`babysit-pr`](plugins/cstack/skills/babysit-pr/SKILL.md) — monitor a pull request and its checks.
+- [`full-stop`](plugins/cstack/skills/full-stop/SKILL.md) — finish work and leave a pull request ready for me to merge.
+- [`full-send`](plugins/cstack/skills/full-send/SKILL.md) — take work through a pull request merge when I have asked for that.
 
 ## Install in a project
+
+For a local checkout, add the repository marketplace in Claude Code with `/plugin marketplace add .`, then install the `cstack` plugin from the marketplace. After publishing the repository, users can install it in one step with `/plugin install cstack --marketplace AeroVega/cstack`. The marketplace contains one plugin, `cstack`, with the skills listed below.
 
 The installer adds cstack's `AGENTS.md` guidance as a marked section, copies the selected skill directories, and records ownership in `.cstack/manifest.json`. Existing text in project instruction files stays outside the managed section.
 
@@ -90,7 +93,7 @@ py C:\path\to\cstack\scripts\cstack.py remove C:\path\to\project
 
 Update and removal stop before writing if a managed skill file or guidance section was edited or removed. Review and resolve that conflict first; the installer does not overwrite project changes. Each operation preflights its targets and uses a transaction journal to roll back interrupted writes on the next invocation. Review the copied skills in the project and check that the selected agent discovers them as expected.
 
-The source skills are under `skills/<skill-name>/`; the directory contains the skill's `SKILL.md` and any supporting files. Keep the skill directory together when copying it.
+The source skills are under `plugins/cstack/skills/<skill-name>/`; the directory contains the skill's `SKILL.md` and any supporting files. Keep the skill directory together when copying it.
 
 ## Run the checks
 

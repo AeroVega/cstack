@@ -44,7 +44,7 @@ class InstallerTests(unittest.TestCase):
         installed_agents = (project / "AGENTS.md").read_bytes()
         self.assertTrue(installed_agents.startswith(original))
         installed_skill = project / ".agents" / "skills" / "engineering-design" / "SKILL.md"
-        self.assertEqual(installed_skill.read_bytes(), (ROOT / "skills" / "engineering-design" / "SKILL.md").read_bytes())
+        self.assertEqual(installed_skill.read_bytes(), (ROOT / "plugins" / "cstack" / "skills" / "engineering-design" / "SKILL.md").read_bytes())
 
         self.run_cli("update", project, "--skills", "engineering-design")
         self.assertFalse((project / ".agents" / "skills" / "planning-and-execution" / "SKILL.md").exists())
@@ -109,7 +109,7 @@ class InstallerTests(unittest.TestCase):
 
     def test_check_confirms_full_skill_catalog_in_each_agent_directory(self) -> None:
         sources = sorted(
-            path for path in (ROOT / "skills").iterdir()
+            path for path in (ROOT / "plugins" / "cstack" / "skills").iterdir()
             if path.is_dir() and (path / "SKILL.md").is_file()
         )
         skill_names = [path.name for path in sources]
@@ -136,7 +136,7 @@ class InstallerTests(unittest.TestCase):
 
     def test_skill_catalog_has_shared_discovery_metadata(self) -> None:
         sources = sorted(
-            path for path in (ROOT / "skills").iterdir()
+            path for path in (ROOT / "plugins" / "cstack" / "skills").iterdir()
             if path.is_dir() and (path / "SKILL.md").is_file()
         )
         for source in sources:
