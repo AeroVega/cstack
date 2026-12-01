@@ -77,6 +77,16 @@ Update and removal stop before writing if a managed skill file or guidance secti
 
 The source skills are under `skills/<skill-name>/`; the directory contains the skill's `SKILL.md` and any supporting files. Keep the skill directory together when copying it.
 
+## Run the checks
+
+The installer tests use temporary project directories and the Python standard library. Run them locally with:
+
+```powershell
+py -m unittest discover -s tests -v
+```
+
+GitHub Actions runs the same suite on Windows and Linux with Python 3.10 and 3.12 for each pull request.
+
 ## Customizing cstack
 
 This repository is tuned to my work. To adapt it for your own projects:
