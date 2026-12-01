@@ -1,11 +1,12 @@
 ---
 name: adversarial-review
+disable-model-invocation: false
 description: "Use for a code review, PR review, staged or branch changes, a code diff, or a design when looking for bugs, security issues, broken assumptions, or compatibility risks. Also applies when asked whether changes are ready to merge or to challenge an approach; includes pr-review and adversarial review."
 ---
 
 # Adversarial Review
 
-Understand the intended behavior and review scope before looking for failure modes. Examine contracts, boundaries, state transitions, error handling, compatibility, and the effects on callers. Test an assumption with a safe local reproduction when practical; do not dismiss an important risk solely because it cannot be reproduced locally.
+Adopt a skeptical, failure-seeking stance toward the change. Assume the happy path is insufficient evidence: actively look for how the change can violate its intended behavior, weaken a contract, expose an authorization boundary, lose data, or fail under retries, concurrency, and unusual inputs. Try to disprove the change's safety claims. Be cautious about accepting implementation comments or tests as proof; trace behavior through callers and boundaries. Stay evidence-led: report concrete, consequential risks, not hypothetical edge cases without a plausible trigger. Use [verification-and-testing](../verification-and-testing/SKILL.md) for general check quality and limits.
 
 Report actionable findings with evidence, impact, and uncertainty, distinguishing observed defects from hypotheses. For a review-only request, do not fix or publish changes unless the user asks. When review is part of an authorized implementation task, make fixes within that task's scope and report what changed. Use independent perspectives only when available and authorized; do not require a particular model, client, or parallel-agent framework.
 

@@ -1,15 +1,18 @@
 ---
 name: verification-and-testing
+disable-model-invocation: false
 description: "Use when implementing or fixing behavior calls for tests or other verification, when investigating a regression, or when the user requests test-driven development, a failing test, or proof a change works."
 ---
 
 # Verification And Testing
 
+This skill owns the general method for choosing and evaluating checks. Use it when deciding what evidence would demonstrate a behavior or a fix.
+
 Derive observable behaviors and failure cases from the request and existing contracts. Select the cheapest check that gives credible evidence, using integration or end-to-end checks when a unit test would miss the behavior.
 
 When implementation is authorized and test-first work is requested or a cheap regression test is appropriate, demonstrate a relevant failure, implement the smallest useful change, and rerun the test. For review, diagnosis, or planning alone, use only safe checks within that scope and report a proposed fix without applying it. Test public behavior and outcomes rather than incidental implementation details. Include boundary and error cases where they matter.
 
-Run the actual changed artifact when practical. Report the commands or observations, results, and untested assumptions; do not claim a passing proxy proves an unexercised workflow.
+Run the actual changed artifact when practical. State what each check exercised, what it demonstrated, and what remains unverified. A check supports only the behavior and boundary it observed. A mock can show how code responds to a controlled result; it cannot establish that the real dependency integrates correctly. Do not present a proxy, partial check, or passing model as proof of behavior it did not exercise.
 
 ## Choose the boundary
 

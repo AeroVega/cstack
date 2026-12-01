@@ -1,9 +1,12 @@
 ---
 name: planning-and-execution
+disable-model-invocation: false
 description: "Use when a substantial multi-step engineering request needs its outcome, dependencies, execution, and verification organized, even when the user has not explicitly asked for a plan."
 ---
 
 # Planning And Execution
+
+This skill is the general method for organizing substantial work. It does not grant extra authority or require a specific PR outcome. Use [full-send](../full-send/SKILL.md) or [full-stop](../full-stop/SKILL.md) only when the user invokes those commands; they define task-specific permissions and PR endpoints.
 
 Clarify the goal, constraints, acceptance evidence, and current state from the request and local project guidance. Divide work into meaningful, verifiable steps and identify dependencies and irreversible choices. Use the existing repository workflow instead of creating a new framework.
 

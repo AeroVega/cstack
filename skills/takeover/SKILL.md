@@ -1,5 +1,6 @@
 ---
 name: takeover
+disable-model-invocation: false
 description: Take over existing work. Use when the user asks to take over a PR, branch, or agent thread, or requests a takeover.
 ---
 

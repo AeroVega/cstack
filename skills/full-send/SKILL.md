@@ -1,6 +1,7 @@
 ---
 name: full-send
-description: Trigger this if the user says 'full send'.
+disable-model-invocation: false
+description: "Use when the user asks for end-to-end completion through a merged pull request, whether they say 'full send', 'take this all the way through merge', or similar. Require clear intent to complete and merge the PR."
 ---
 
 # Full Send
@@ -41,6 +42,8 @@ deletion. It also does not bypass a harness or system approval prompt if
 one appears.
 
 ## Steps
+
+Use [planning-and-execution](../planning-and-execution/SKILL.md) for general task framing, sequencing, and adaptation. The command-specific permissions and PR endpoint in this skill take precedence for a full-send task.
 
 1. **Finish the change.** Complete the goal from the user's request with the
    smallest change that works. Fix the case that happened, not every case

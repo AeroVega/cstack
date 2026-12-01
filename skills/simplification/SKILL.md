@@ -1,5 +1,6 @@
 ---
 name: simplification
+disable-model-invocation: false
 description: "Use when the user wants existing code simplified, refactored, made easier to follow, or stripped of unnecessary complexity while preserving its behavior and contracts."
 ---
 

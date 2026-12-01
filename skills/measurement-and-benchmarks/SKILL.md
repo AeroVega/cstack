@@ -1,5 +1,6 @@
 ---
 name: measurement-and-benchmarks
+disable-model-invocation: false
 description: "Use when measuring, comparing, reporting, or questioning performance, latency, throughput, a benchmark, a speedup, or a regression, including when choosing between implementations based on a number."
 ---
 

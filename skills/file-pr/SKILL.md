@@ -1,6 +1,7 @@
 ---
 name: file-pr
-description: File a concise pull request. Use when the user asks to file, open, or create a PR.
+disable-model-invocation: false
+description: "Use when the user asks to create, open, file, or submit a pull request, including ordinary phrases like 'open a PR' or 'please file this'."
 ---
 
 # File PR

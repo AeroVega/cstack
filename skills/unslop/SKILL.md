@@ -1,7 +1,7 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
-disable-model-invocation: true
+description: "Use when the user asks to remove AI writing patterns, such as 'unslop this', 'make this sound less AI-written', or 'remove the canned phrasing'. Preserve the meaning, evidence, and intended voice."
+disable-model-invocation: false
 ---
 
 # Unslop

@@ -1,5 +1,6 @@
 ---
 name: technical-explanation
+disable-model-invocation: false
 description: "Use when explaining how or why a codebase, subsystem, interface, or change works, including onboarding, tracing a request, understanding ownership, or making sense of unfamiliar code."
 ---
 
