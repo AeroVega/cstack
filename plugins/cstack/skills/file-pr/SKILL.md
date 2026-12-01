@@ -34,10 +34,24 @@ GOOD
 
 > ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
 
-End the description with the public model name and harness that made the
-changes, for example `Created with <model> in <harness>.` Include subagent
-models that wrote part of the change. Use the model name the harness reports.
-If model identity is unavailable, name the harness without guessing a model.
+End the description with an attribution line for every agent that authored
+part of the change. Name each public model and harness, then state the scope
+that agent authored. Distinguish an agent that authored the full change from
+one that contributed a specific part. For example:
+
+```md
+Agent-authored: <model> in <harness> — authored the full change.
+```
+
+```md
+Agent contribution: <model> in <harness> — implemented <specific part>.
+```
+
+Include subagents that wrote part of the change, with their own model and
+harness. Do not credit an agent for work it did not author, and do not use a
+generic `Created with ...` line when the agent contributed only part of the
+change. Use the model name the harness reports. If model identity is
+unavailable, name the harness without guessing a model.
 
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.

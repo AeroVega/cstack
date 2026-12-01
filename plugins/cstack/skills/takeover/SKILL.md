@@ -21,6 +21,8 @@ PR without authorization.
 
 Preserve Git authorship and existing co-author trailers. Credit the original
 contributors in the PR description and link the original PR when there is one.
+For agent-authored work, follow `file-pr`'s attribution rule and identify each
+agent's actual contribution, including any work added during the takeover.
 If the work will be squashed, preserve human author/co-author credit in the
 merge commit too, using verified identities rather than guessed emails. Model
 attribution is not a substitute for contributor credit.
