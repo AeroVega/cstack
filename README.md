@@ -48,14 +48,32 @@ The stack reflects my tools, preferences, and ways of working. It is not a ready
 - [`full-stop`](skills/full-stop/SKILL.md) — finish work and leave a pull request ready for me to merge.
 - [`full-send`](skills/full-send/SKILL.md) — take work through a pull request merge when I have asked for that.
 
-## Using cstack in my projects
+## Install in a project
 
-There is no installer yet. For now, I choose the guidance and skills that fit a project and add them to that project's agent setup.
+The installer adds cstack's `AGENTS.md` guidance as a marked section, copies the selected skill directories, and records ownership in `.cstack/manifest.json`. Existing text in project instruction files stays outside the managed section.
 
-1. Review [`AGENTS.md`](AGENTS.md) and select the always-on guidance that makes sense for the project. Merge it with any existing project instructions; do not replace project-specific rules wholesale.
-2. Copy only the skill directories you want to use into the skill location supported by your agent. For Codex, repository skills are commonly stored in `.agents/skills/`. For Claude Code, project skills are stored in `.claude/skills/`. See the [Codex skills guide](https://developers.openai.com/blog/skills-agents-sdk) and [Claude Code skills guide](https://code.claude.com/docs/en/skills) for current details.
-3. If you use Claude Code, review [`CLAUDE.md`](CLAUDE.md) and adapt its shared-guidance reference to the files in your project. Keep any existing Claude Code instructions that the project still needs.
-4. Check that your agent can discover the skills you copied and that their instructions make sense in the target project.
+```powershell
+py C:\path\to\cstack\scripts\cstack.py list
+py C:\path\to\cstack\scripts\cstack.py install C:\path\to\project --agent codex --skills engineering-design,verification-and-testing
+```
+
+Use `--agent claude` to copy skills into `.claude/skills/` and add a managed `@AGENTS.md` reference to `CLAUDE.md`. The default `codex` target uses `.agents/skills/`. Omit `--skills` to install guidance only, or use `--guidance none` to install skills without shared guidance. Skill names can be comma separated or supplied as separate arguments.
+
+Update the managed guidance and skills from the current cstack checkout, optionally changing the skill selection:
+
+```powershell
+py C:\path\to\cstack\scripts\cstack.py update C:\path\to\project
+py C:\path\to\cstack\scripts\cstack.py update C:\path\to\project --skills planning-and-execution,safe-execution-and-migrations
+py C:\path\to\cstack\scripts\cstack.py update C:\path\to\project --guidance none
+```
+
+Remove cstack-managed content with:
+
+```powershell
+py C:\path\to\cstack\scripts\cstack.py remove C:\path\to\project
+```
+
+Update and removal stop before writing if a managed skill file or guidance section was edited or removed. Review and resolve that conflict first; the installer does not overwrite project changes. Each operation preflights its targets and uses a transaction journal to roll back interrupted writes on the next invocation. Review the copied skills in the project and check that the selected agent discovers them as expected.
 
 The source skills are under `skills/<skill-name>/`; the directory contains the skill's `SKILL.md` and any supporting files. Keep the skill directory together when copying it.
 
