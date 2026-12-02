@@ -61,6 +61,8 @@ The stack reflects my tools, preferences, and ways of working. It is not a ready
 
 For a local checkout, add the repository marketplace in Claude Code with `/plugin marketplace add .`, then install the `cstack` plugin from the marketplace. After publishing the repository, users can install it in one step with `/plugin install cstack --marketplace AeroVega/cstack`. The marketplace contains one plugin, `cstack`, with the skills listed below.
 
+A plugin cannot deliver `AGENTS.md`, and some skills refer to its always-on rules. For those rules, also run the project installer below. If you already have personal or project skills with the same names, remove one copy so both do not load. Least covered by checks so far: the marketplace install itself (`claude plugin validate` and the installer tests do not exercise it), the directory safety scan and policy review, and the skills' behavior when installed as `cstack:<name>`.
+
 The installer adds cstack's `AGENTS.md` guidance as a marked section, copies the selected skill directories, and records ownership in `.cstack/manifest.json`. Existing text in project instruction files stays outside the managed section.
 
 The shared skill format is `SKILL.md` with `name` and `description` frontmatter. Codex discovers project skills under `.agents/skills/`; Claude Code discovers them under `.claude/skills/`. Claude Code can also read `AGENTS.md`, but cstack adds a `CLAUDE.md` import for the shared guidance.
