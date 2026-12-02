@@ -1,7 +1,5 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "cstack",
-  "displayName": "cstack",
   "version": "1.0.0",
   "description": "A personal collection of focused agent skills and project workflows.",
   "author": {
@@ -16,8 +14,5 @@
     "skills",
     "workflows",
     "agent-guidance"
-  ],
-  "skills": [
-    "./skills/"
   ]
 }
