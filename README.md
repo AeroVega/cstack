@@ -57,13 +57,26 @@ The stack reflects my tools, preferences, and ways of working. It is not a ready
 - [`full-stop`](plugins/cstack/skills/full-stop/SKILL.md) — finish work and leave a pull request ready for me to merge.
 - [`full-send`](plugins/cstack/skills/full-send/SKILL.md) — take work through a pull request merge when I have asked for that.
 
-## Install in a project
+## Install
 
-For a local checkout, add the repository marketplace in Claude Code with `/plugin marketplace add .`, then install the `cstack` plugin from the marketplace. After publishing the repository, users can install it in one step with `/plugin install cstack --marketplace AeroVega/cstack`. The marketplace contains one plugin, `cstack`, with the skills listed below.
+### Claude Code plugin
 
-A plugin cannot deliver `AGENTS.md`, and some skills refer to its always-on rules. For those rules, also run the project installer below. If you already have personal or project skills with the same names, remove one copy so both do not load. Least covered by checks so far: the marketplace install itself (`claude plugin validate` and the installer tests do not exercise it), the directory safety scan and policy review, and the skills' behavior when installed as `cstack:<name>`.
+In Claude Code, run:
 
-The installer adds cstack's `AGENTS.md` guidance as a marked section, copies the selected skill directories, and records ownership in `.cstack/manifest.json`. Existing text in project instruction files stays outside the managed section.
+```
+/plugin marketplace add AeroVega/cstack
+/plugin install cstack@cstack
+```
+
+The skills then load in every project as `cstack:<name>`. To pick up changes later, run `/plugin marketplace update cstack`. To try a local checkout instead, use `/plugin marketplace add .` from the repository root.
+
+If you already have personal or project skills with the same names, remove one copy so both do not load.
+
+A plugin cannot deliver `AGENTS.md`, and some skills refer to its always-on rules. The plugin is usable without it; to also get the guidance, use the installer below.
+
+### Project installer (guidance, Codex, or copied skills)
+
+Use this only if you want the always-on guidance in a project, or you use Codex. The installer adds cstack's `AGENTS.md` guidance as a marked section, copies the selected skill directories, and records ownership in `.cstack/manifest.json`. Existing text in project instruction files stays outside the managed section.
 
 The shared skill format is `SKILL.md` with `name` and `description` frontmatter. Codex discovers project skills under `.agents/skills/`; Claude Code discovers them under `.claude/skills/`. Claude Code can also read `AGENTS.md`, but cstack adds a `CLAUDE.md` import for the shared guidance.
 
