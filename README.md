@@ -17,23 +17,24 @@ The stack reflects my tools, preferences, and ways of working. It is not a ready
 
 #### Planning and design
 
-- [`task-framing`](plugins/cstack/skills/task-framing/SKILL.md) — clarify, challenge, or stress-test a plan or design.
+- [`grill-the-plan`](plugins/cstack/skills/grill-the-plan/SKILL.md) — clarify goals and challenge a plan through focused questions.
+- [`prepare-handoff`](plugins/cstack/skills/prepare-handoff/SKILL.md) — summarize in-progress work so another person or agent can continue.
 - [`planning-and-execution`](plugins/cstack/skills/planning-and-execution/SKILL.md) — organize substantial work into outcomes, dependencies, execution, and verification.
-- [`design-exploration`](plugins/cstack/skills/design-exploration/SKILL.md) — compare options when a product or technical direction is uncertain.
-- [`engineering-design`](plugins/cstack/skills/engineering-design/SKILL.md) — shape module boundaries, interfaces, data structures, and types.
+- [`prototype-the-options`](plugins/cstack/skills/prototype-the-options/SKILL.md) — compare product and interaction choices with sketches or prototypes.
+- [`design-the-architecture`](plugins/cstack/skills/design-the-architecture/SKILL.md) — shape software boundaries, interfaces, state, and data flow.
 
 #### Building, debugging, and verification
 
-- [`debugging-and-change-impact`](plugins/cstack/skills/debugging-and-change-impact/SKILL.md) — diagnose unexpected behavior and assess the reach of a change.
+- [`debugging`](plugins/cstack/skills/debugging/SKILL.md) — diagnose failures, regressions, and unexpected behavior.
 - [`safe-execution-and-migrations`](plugins/cstack/skills/safe-execution-and-migrations/SKILL.md) — handle changes where compatibility, retries, interruptions, or recovery matter.
-- [`durable-learning`](plugins/cstack/skills/durable-learning/SKILL.md) — prevent a demonstrated recurring mistake with a lasting correction.
+- [`tribal-knowledge`](plugins/cstack/skills/tribal-knowledge/SKILL.md) — capture project lessons in `AGENTS.md` for future agents.
 - [`simplification`](plugins/cstack/skills/simplification/SKILL.md) — simplify existing code while preserving behavior and contracts.
 - [`verification-and-testing`](plugins/cstack/skills/verification-and-testing/SKILL.md) — choose and run checks for behavior changes, fixes, and regressions.
-- [`project-verification`](plugins/cstack/skills/project-verification/SKILL.md) — make repeatable checks for real user-visible application behavior.
-- [`formal-verification`](plugins/cstack/skills/formal-verification/SKILL.md) — model or prove important state, protocol, or concurrency properties.
-- [`measurement-and-benchmarks`](plugins/cstack/skills/measurement-and-benchmarks/SKILL.md) — measure and compare performance.
+- [`user-journey-verification`](plugins/cstack/skills/user-journey-verification/SKILL.md) — make repeatable checks for real user journeys through an application.
+- [`prove-it-works`](plugins/cstack/skills/prove-it-works/SKILL.md) — model or prove important state, protocol, or concurrency properties.
+- [`performance-speed-up`](plugins/cstack/skills/performance-speed-up/SKILL.md) — find bottlenecks and measure whether performance changes help.
 - [`adversarial-review`](plugins/cstack/skills/adversarial-review/SKILL.md) — inspect changes and designs for bugs, security issues, and weak assumptions.
-- [`modernize`](plugins/cstack/skills/modernize/SKILL.md) — bring an older pull request up to date.
+- [`resume-inherited-work`](plugins/cstack/skills/resume-inherited-work/SKILL.md) — continue inherited work or reassess and update an aging PR.
 
 #### Review and collaboration
 
@@ -51,12 +52,8 @@ The stack reflects my tools, preferences, and ways of working. It is not a ready
 
 #### Pull request work
 
-- [`file-pr`](plugins/cstack/skills/file-pr/SKILL.md) — create or submit a pull request.
+- [`pull-request-workflow`](plugins/cstack/skills/pull-request-workflow/SKILL.md) — file, monitor, or finish a PR using the requested endpoint.
 - [`leaving-pr-comments`](plugins/cstack/skills/leaving-pr-comments/SKILL.md) — post or reply to a GitHub comment.
-- [`takeover`](plugins/cstack/skills/takeover/SKILL.md) — take over existing work on a pull request, branch, or agent thread.
-- [`babysit-pr`](plugins/cstack/skills/babysit-pr/SKILL.md) — monitor a pull request and its checks.
-- [`full-stop`](plugins/cstack/skills/full-stop/SKILL.md) — finish work and leave a pull request ready for me to merge.
-- [`full-send`](plugins/cstack/skills/full-send/SKILL.md) — take work through a pull request merge when I have asked for that.
 
 ## Install
 
@@ -109,7 +106,7 @@ Files under a skill's `agents/` directory, such as `openai.yaml`, provide Codex-
 
 ```powershell
 py C:\path\to\cstack\scripts\cstack.py list
-py C:\path\to\cstack\scripts\cstack.py install C:\path\to\project --agent codex --skills engineering-design,verification-and-testing
+py C:\path\to\cstack\scripts\cstack.py install C:\path\to\project --agent codex --skills design-the-architecture,verification-and-testing
 py C:\path\to\cstack\scripts\cstack.py check C:\path\to\project
 ```
 
@@ -124,6 +121,8 @@ py C:\path\to\cstack\scripts\cstack.py update C:\path\to\project
 py C:\path\to\cstack\scripts\cstack.py update C:\path\to\project --skills planning-and-execution,safe-execution-and-migrations
 py C:\path\to\cstack\scripts\cstack.py update C:\path\to\project --guidance none
 ```
+
+When updating an existing installation, the installer maps renamed and consolidated skill selections to the current catalog automatically. For example, an old `task-framing` selection becomes both `grill-the-plan` and `prepare-handoff`.
 
 Remove cstack-managed content with:
 

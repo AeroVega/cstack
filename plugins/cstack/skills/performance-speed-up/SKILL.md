@@ -1,12 +1,22 @@
 ---
-name: measurement-and-benchmarks
+name: performance-speed-up
 disable-model-invocation: false
-description: "Use when measuring, comparing, reporting, or questioning performance, latency, throughput, a benchmark, a speedup, or a regression, including when choosing between implementations based on a number."
+description: "Use when the user wants to make software faster or reduce latency, or when measuring whether a performance change helped. Find and validate the bottleneck, use representative measurements to guide changes, and verify the result."
 ---
 
-# Measurement and benchmarks
+# Performance Speed Up
+
+Make a measurable improvement to a real workload. Start by finding the user-visible delay or throughput limit, then profile or measure to locate the bottleneck before changing code. Do not optimize a component merely because it looks expensive.
 
 Define the question and the real workload first. Identify the metric, unit, baseline, environment, inputs, and what improvement would matter to the user. State whether the measurement is a proxy and what it omits.
+
+## Find and address the bottleneck
+
+1. Establish the workload and performance goal with the user or from existing requirements. Capture a baseline and confirm the output is correct.
+2. Profile or instrument the representative path to identify where time or resources go. Check whether the limit is CPU, memory, I/O, network, lock contention, or another constraint.
+3. Choose the smallest change that addresses the measured bottleneck. Preserve correctness, error handling, and relevant resource limits.
+4. Rerun the same workload under comparable conditions. Compare the result with the baseline and verify that the end-to-end experience improved, not only a microbenchmark.
+5. If the difference is within measurement noise or the workload does not represent the user's goal, report the result as inconclusive and gather better evidence before claiming a speedup.
 
 Before comparing runs, check that they perform equivalent work and that the result is used rather than optimized away. Identify the likely limiting resource and record relevant configuration, warmup, concurrency, caching, data size, and system load. Investigate errors, timeouts, and dropped work alongside successful throughput or latency.
 

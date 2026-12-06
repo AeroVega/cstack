@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pull Request Workflow"
+  short_description: "File, monitor, or finish a PR using the requested endpoint"
+  default_prompt: "Use $pull-request-workflow and follow the PR mode I requested."

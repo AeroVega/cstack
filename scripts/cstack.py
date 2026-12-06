@@ -20,6 +20,22 @@ JOURNAL_FILE = "transaction.json"
 MARKER = "cstack-managed"
 AGENT_SKILL_DIRS = {"codex": ".agents/skills", "claude": ".claude/skills", "antigravity": ".agents/skills"}
 SKILLS_DIR = Path("plugins/cstack/skills")
+SKILL_RENAMES = {
+    "babysit-pr": ("pull-request-workflow",),
+    "debugging-and-change-impact": ("debugging",),
+    "design-exploration": ("prototype-the-options",),
+    "durable-learning": ("tribal-knowledge",),
+    "engineering-design": ("design-the-architecture",),
+    "file-pr": ("pull-request-workflow",),
+    "formal-verification": ("prove-it-works",),
+    "full-send": ("pull-request-workflow",),
+    "full-stop": ("pull-request-workflow",),
+    "measurement-and-benchmarks": ("performance-speed-up",),
+    "modernize": ("resume-inherited-work",),
+    "project-verification": ("user-journey-verification",),
+    "takeover": ("resume-inherited-work",),
+    "task-framing": ("grill-the-plan", "prepare-handoff"),
+}
 
 
 class CstackError(Exception):
@@ -50,6 +66,11 @@ def source_root() -> Path:
 
 def parse_csv(values: list[str] | None) -> list[str]:
     return sorted({part.strip() for value in values or [] for part in value.split(",") if part.strip()})
+
+
+def current_skill_names(skills: list[str]) -> list[str]:
+    """Map renamed and consolidated skill selections to the current catalog."""
+    return sorted({name for skill in skills for name in SKILL_RENAMES.get(skill, (skill,))})
 
 
 def marker_block(text: str, name: str) -> str:
@@ -284,7 +305,7 @@ def command_install(args: argparse.Namespace) -> None:
     if manifest_path(project).exists():
         raise CstackError(f"cstack is already installed in {project}; run update instead")
     root = source_root()
-    skills = parse_csv(args.skills)
+    skills = current_skill_names(parse_csv(args.skills))
     validate_selection(root, args.agent, skills)
     include_guidance = args.guidance == "agents"
     files, hashes, layouts = prepare(project, root, args.agent, skills, include_guidance, None)
@@ -311,7 +332,7 @@ def command_update(args: argparse.Namespace) -> None:
     old = load_manifest(project)
     root = source_root()
     agent = args.agent or old["agent"]
-    skills = parse_csv(args.skills) if args.skills is not None else old["skills"]
+    skills = current_skill_names(parse_csv(args.skills) if args.skills is not None else old["skills"])
     include_guidance = args.guidance == "agents" if args.guidance else old.get("include_guidance", True)
     validate_selection(root, agent, skills)
     changes, hashes, layouts = prepare(project, root, agent, skills, include_guidance, old)

@@ -1,12 +1,12 @@
 ---
 name: planning-and-execution
 disable-model-invocation: false
-description: "Use when carrying out a substantial multi-step engineering request that needs its execution and verification organized. For plan critique, discussion, or a concise handoff without implementation, use task-framing."
+description: "Use when carrying out a substantial multi-step engineering request that needs its execution and verification organized. For plan critique use grill-the-plan; for transferring in-progress work use prepare-handoff."
 ---
 
 # Planning And Execution
 
-This skill is the general method for organizing substantial work. It does not grant extra authority or require a specific PR outcome. Use [full-send](../full-send/SKILL.md) or [full-stop](../full-stop/SKILL.md) only when the user invokes those commands; they define task-specific permissions and PR endpoints.
+This skill is the general method for organizing substantial work. It does not grant extra authority or require a specific PR outcome. Use [pull-request-workflow](../pull-request-workflow/SKILL.md) when the user asks for PR work; its selected mode defines the task-specific permissions and endpoint.
 
 Clarify the goal, constraints, acceptance evidence, and current state from the request and local project guidance. Divide work into meaningful, verifiable steps and identify dependencies and irreversible choices. Use the existing repository workflow instead of creating a new framework.
 

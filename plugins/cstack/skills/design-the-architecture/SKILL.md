@@ -1,16 +1,16 @@
 ---
-name: engineering-design
+name: design-the-architecture
 disable-model-invocation: false
-description: "Use when shaping or changing module responsibilities, interfaces, data structures, types, or domain boundaries, including when an implementation decision would benefit from examining existing callers and constraints."
+description: "Use when deciding software architecture: module responsibilities, interfaces, data structures, types, state ownership, or domain boundaries."
 ---
 
-# Engineering Design
+# Design the Architecture
 
 Understand the existing behavior, constraints, terminology, and callers before proposing a design. Identify the decisions that would be costly to reverse and the invariants the design must preserve.
 
 Sketch the domain states, responsibilities, public interfaces, and data flow. Put validation at external boundaries while retaining internal checks needed for safety. Use types to express meaningful distinctions when the language supports them. Prefer a cohesive interface that hides implementation complexity; avoid wrappers and abstractions that add no useful boundary.
 
-This skill owns implementation structure: module responsibilities, state, interfaces, types, data flow, and compatibility. Compare alternatives when those choices affect callers or system boundaries. For uncertain user interactions or product direction where sketches or prototypes can resolve the choice, use [design-exploration](../design-exploration/SKILL.md) instead. State assumptions and unresolved tradeoffs. Validate the design with representative scenarios before implementing it; follow the user's requested scope and repository conventions.
+This skill owns implementation structure: module responsibilities, state, interfaces, types, data flow, and compatibility. Compare alternatives when those choices affect callers or system boundaries. For uncertain user interactions or product direction where sketches or prototypes can resolve the choice, use [prototype-the-options](../prototype-the-options/SKILL.md) instead. State assumptions and unresolved tradeoffs. Validate the design with representative scenarios before implementing it; follow the user's requested scope and repository conventions.
 
 ## Find the seam
 

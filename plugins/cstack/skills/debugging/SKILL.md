@@ -1,10 +1,10 @@
 ---
-name: debugging-and-change-impact
+name: debugging
 disable-model-invocation: false
-description: "Use when something fails, behaves unexpectedly, or regresses, or when assessing what a planned change could break beyond the edited code. Applies to diagnosing bugs, tracing causes, and investigating blast radius."
+description: "Use when something fails, behaves unexpectedly, or regresses. Diagnose the cause, reproduce the problem when practical, and assess which other behavior may be affected."
 ---
 
-# Debugging And Change Impact
+# Debugging
 
 Establish the expected and observed behavior, the conditions that distinguish them, and a reproducible example when feasible. Trace the data and control flow to the earliest incorrect state; distinguish an actual cause from a correlated symptom.
 

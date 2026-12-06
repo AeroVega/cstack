@@ -1,10 +1,10 @@
 ---
-name: formal-verification
+name: prove-it-works
 disable-model-invocation: false
-description: "Use when a stateful system, concurrency, protocol, or critical invariant calls for a formal model or proof, or when an existing model needs to be checked against changed code."
+description: "Use only when the user-visible promise is an important state, concurrency, protocol, or safety property that ordinary tests cannot establish with enough confidence. Model or prove that stated property, compare it with the implementation, and report assumptions and limits. Do not invoke for routine testing or ordinary claims that a feature works."
 ---
 
-# Formal Verification
+# Prove It Works
 
 Identify the system boundary, actors, state variables, transitions, assumptions, and invariants that justify formal verification. Select a small representative model and state which production behavior it abstracts away. Use project-approved tools only when already available or explicitly authorized.
 

@@ -12,7 +12,7 @@ Notice recurring workflows and preferences in the user prompts available during 
 - Require evidence from at least two distinct tasks or prompt instances. One prompt that explicitly asks to make a preference or workflow reusable is enough.
 - Prefer patterns that involve a repeatable sequence, recurring judgment, or stable preference that could help in future work.
 - Consider whether the pattern applies across projects or describes a stable workflow in one project. A one-off task detail is not a skill opportunity.
-- Distinguish a recurring workflow from an isolated correction. For repeated mistakes, use `durable-learning` to decide whether a skill, code change, check, or guidance change is the right safeguard.
+- Distinguish a recurring workflow from an isolated correction. For a project lesson another agent could have used, use `tribal-knowledge` to capture actionable guidance in `AGENTS.md`; choose a code change, check, or type when that is the better safeguard.
 - Search the existing skill catalog and compare likely matches before proposing anything. Extend an existing skill when that would keep the guidance focused; do not create overlapping skills.
 
 ## Use evidence carefully

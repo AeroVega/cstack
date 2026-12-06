@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.machinery
 import importlib.util
 import json
@@ -42,14 +43,14 @@ class InstallerTests(unittest.TestCase):
         original = b"# Project rules\r\n\r\nKeep local instructions.\r\n"
         (project / "AGENTS.md").write_bytes(original)
 
-        self.run_cli("install", project, "--agent", "codex", "--skills", "engineering-design,planning-and-execution")
+        self.run_cli("install", project, "--agent", "codex", "--skills", "design-the-architecture,planning-and-execution")
 
         installed_agents = (project / "AGENTS.md").read_bytes()
         self.assertTrue(installed_agents.startswith(original))
-        installed_skill = project / ".agents" / "skills" / "engineering-design" / "SKILL.md"
-        self.assertEqual(installed_skill.read_bytes(), (ROOT / "plugins" / "cstack" / "skills" / "engineering-design" / "SKILL.md").read_bytes())
+        installed_skill = project / ".agents" / "skills" / "design-the-architecture" / "SKILL.md"
+        self.assertEqual(installed_skill.read_bytes(), (ROOT / "plugins" / "cstack" / "skills" / "design-the-architecture" / "SKILL.md").read_bytes())
 
-        self.run_cli("update", project, "--skills", "engineering-design")
+        self.run_cli("update", project, "--skills", "design-the-architecture")
         self.assertFalse((project / ".agents" / "skills" / "planning-and-execution" / "SKILL.md").exists())
 
         self.run_cli("remove", project)
@@ -64,11 +65,11 @@ class InstallerTests(unittest.TestCase):
         (project / "AGENTS.md").write_bytes(original_agents)
         (project / "CLAUDE.md").write_bytes(original_claude)
 
-        self.run_cli("install", project, "--agent", "claude", "--skills", "full-stop")
+        self.run_cli("install", project, "--agent", "claude", "--skills", "pull-request-workflow")
 
         self.assertTrue((project / "AGENTS.md").read_bytes().startswith(original_agents))
         self.assertTrue((project / "CLAUDE.md").read_bytes().startswith(original_claude))
-        self.assertTrue((project / ".claude" / "skills" / "full-stop" / "SKILL.md").is_file())
+        self.assertTrue((project / ".claude" / "skills" / "pull-request-workflow" / "SKILL.md").is_file())
         self.run_cli("remove", project)
         self.assertEqual((project / "AGENTS.md").read_bytes(), original_agents)
         self.assertEqual((project / "CLAUDE.md").read_bytes(), original_claude)
@@ -79,9 +80,9 @@ class InstallerTests(unittest.TestCase):
         original = b"# Project rules\n\nKeep local instructions.\n"
         (project / "AGENTS.md").write_bytes(original)
 
-        self.run_cli("install", project, "--agent", "antigravity", "--skills", "engineering-design")
+        self.run_cli("install", project, "--agent", "antigravity", "--skills", "design-the-architecture")
 
-        self.assertTrue((project / ".agents" / "skills" / "engineering-design" / "SKILL.md").is_file())
+        self.assertTrue((project / ".agents" / "skills" / "design-the-architecture" / "SKILL.md").is_file())
         self.assertTrue((project / "AGENTS.md").read_bytes().startswith(original))
         self.assertFalse((project / "CLAUDE.md").exists())
         self.assertFalse((project / "GEMINI.md").exists())
@@ -104,7 +105,7 @@ class InstallerTests(unittest.TestCase):
 
     def test_pr_wait_lock_excludes_a_second_watcher_and_leaves_the_pid_readable(self) -> None:
         loader = importlib.machinery.SourceFileLoader(
-            "pr_wait", str(ROOT / "plugins" / "cstack" / "skills" / "babysit-pr" / "scripts" / "pr-wait")
+            "pr_wait", str(ROOT / "plugins" / "cstack" / "skills" / "pull-request-workflow" / "scripts" / "pr-wait")
         )
         module = importlib.util.module_from_spec(importlib.util.spec_from_loader("pr_wait", loader))
         loader.exec_module(module)
@@ -122,20 +123,20 @@ class InstallerTests(unittest.TestCase):
     def test_agent_switch_removes_old_target_and_created_claude_file(self) -> None:
         project = self.root / "switch-project"
         project.mkdir()
-        self.run_cli("install", project, "--agent", "claude", "--skills", "engineering-design")
+        self.run_cli("install", project, "--agent", "claude", "--skills", "design-the-architecture")
 
         self.run_cli("update", project, "--agent", "codex")
 
         self.assertFalse((project / "CLAUDE.md").exists())
-        self.assertFalse((project / ".claude" / "skills" / "engineering-design" / "SKILL.md").exists())
-        self.assertTrue((project / ".agents" / "skills" / "engineering-design" / "SKILL.md").is_file())
+        self.assertFalse((project / ".claude" / "skills" / "design-the-architecture" / "SKILL.md").exists())
+        self.assertTrue((project / ".agents" / "skills" / "design-the-architecture" / "SKILL.md").is_file())
         self.run_cli("remove", project)
         self.assertFalse((project / "AGENTS.md").exists())
 
     def test_guidance_can_be_added_to_a_skills_only_install_then_removed(self) -> None:
         project = self.root / "guidance-selection-project"
         project.mkdir()
-        self.run_cli("install", project, "--guidance", "none", "--skills", "engineering-design")
+        self.run_cli("install", project, "--guidance", "none", "--skills", "design-the-architecture")
         self.assertFalse((project / "AGENTS.md").exists())
 
         self.run_cli("update", project, "--guidance", "agents")
@@ -146,8 +147,8 @@ class InstallerTests(unittest.TestCase):
     def test_remove_refuses_to_delete_an_edited_managed_skill(self) -> None:
         project = self.root / "edited-project"
         project.mkdir()
-        self.run_cli("install", project, "--skills", "engineering-design")
-        managed = project / ".agents" / "skills" / "engineering-design" / "SKILL.md"
+        self.run_cli("install", project, "--skills", "design-the-architecture")
+        managed = project / ".agents" / "skills" / "design-the-architecture" / "SKILL.md"
         managed.write_text("local edit\n", encoding="utf-8")
 
         result = self.run_cli("remove", project, expected=1)
@@ -183,6 +184,32 @@ class InstallerTests(unittest.TestCase):
                     }
                     self.assertEqual(installed_files, source_files, f"{agent}: {source.name}")
 
+    def test_update_migrates_legacy_skill_selection(self) -> None:
+        project = self.root / "legacy-project"
+        legacy_skill = project / ".agents" / "skills" / "task-framing" / "SKILL.md"
+        legacy_skill.parent.mkdir(parents=True)
+        legacy_bytes = b"legacy managed skill\n"
+        legacy_skill.write_bytes(legacy_bytes)
+        relative_path = ".agents/skills/task-framing/SKILL.md"
+        manifest = {
+            "version": 1,
+            "agent": "codex",
+            "skills": ["task-framing"],
+            "include_guidance": False,
+            "files": {relative_path: hashlib.sha256(legacy_bytes).hexdigest()},
+        }
+        manifest_path = project / ".cstack" / "manifest.json"
+        manifest_path.parent.mkdir(parents=True)
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+        self.run_cli("update", project)
+
+        updated = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(updated["skills"], ["grill-the-plan", "prepare-handoff"])
+        self.assertFalse(legacy_skill.exists())
+        self.assertTrue((project / ".agents" / "skills" / "grill-the-plan" / "SKILL.md").is_file())
+        self.assertTrue((project / ".agents" / "skills" / "prepare-handoff" / "SKILL.md").is_file())
+
     def test_skill_catalog_has_shared_discovery_metadata(self) -> None:
         sources = sorted(
             path for path in (ROOT / "plugins" / "cstack" / "skills").iterdir()
@@ -205,8 +232,8 @@ class InstallerTests(unittest.TestCase):
     def test_check_detects_an_edited_managed_skill(self) -> None:
         project = self.root / "edited-check-project"
         project.mkdir()
-        self.run_cli("install", project, "--skills", "engineering-design")
-        managed = project / ".agents" / "skills" / "engineering-design" / "SKILL.md"
+        self.run_cli("install", project, "--skills", "design-the-architecture")
+        managed = project / ".agents" / "skills" / "design-the-architecture" / "SKILL.md"
         managed.write_text("local edit\n", encoding="utf-8")
 
         result = self.run_cli("check", project, expected=1)
@@ -216,7 +243,7 @@ class InstallerTests(unittest.TestCase):
     def test_check_detects_edited_managed_guidance(self) -> None:
         project = self.root / "edited-guidance-check-project"
         project.mkdir()
-        self.run_cli("install", project, "--skills", "engineering-design")
+        self.run_cli("install", project, "--skills", "design-the-architecture")
         agents = project / "AGENTS.md"
         current = agents.read_text(encoding="utf-8")
         agents.write_text(
@@ -233,11 +260,11 @@ class InstallerTests(unittest.TestCase):
 
     def test_install_collision_leaves_project_guidance_untouched(self) -> None:
         project = self.root / "collision-project"
-        custom = project / ".agents" / "skills" / "engineering-design" / "SKILL.md"
+        custom = project / ".agents" / "skills" / "design-the-architecture" / "SKILL.md"
         custom.parent.mkdir(parents=True)
         custom.write_text("owned by project\n", encoding="utf-8")
 
-        result = self.run_cli("install", project, "--skills", "engineering-design", expected=1)
+        result = self.run_cli("install", project, "--skills", "design-the-architecture", expected=1)
 
         self.assertIn("already exists", result.stderr)
         self.assertFalse((project / "AGENTS.md").exists())
