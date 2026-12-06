@@ -10,6 +10,7 @@ The stack reflects my tools, preferences, and ways of working. It is not a ready
 - [`CLAUDE.md`](CLAUDE.md) is a small Claude Code entry point that refers to the shared guidance.
 - [`plugins/cstack/skills/`](plugins/cstack/skills/) contains focused workflows. Each skill lives in a directory with a `SKILL.md` file and is intended to be used when its description matches the task.
 - [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) registers the cstack plugin for Claude Code.
+- [`plugins/cstack/.antigravity-plugin/plugin.json`](plugins/cstack/.antigravity-plugin/plugin.json) and [`plugins/cstack/rules/AGENTS.md`](plugins/cstack/rules/AGENTS.md) make the same plugin directory an Antigravity plugin that ships the always-on guidance. The rules file is a copy of the root `AGENTS.md`; a test fails if they differ.
 - [`ROADMAP.md`](ROADMAP.md) records the long-term direction for cstack.
 
 ### Skill catalog
@@ -74,11 +75,35 @@ If you already have personal or project skills with the same names, remove one c
 
 A plugin cannot deliver `AGENTS.md`, and some skills refer to its always-on rules. The plugin is usable without it; to also get the guidance, use the installer below.
 
-### Project installer (guidance, Codex, or copied skills)
+### Codex plugin
+
+Codex reads the same marketplace file, so no separate Codex manifest is needed:
+
+```
+codex plugin marketplace add AeroVega/cstack
+codex plugin add cstack@cstack
+```
+
+To try a local checkout, pass its path to `marketplace add` instead. The skills load as `cstack:<name>`. Like Claude Code, Codex plugins do not deliver `AGENTS.md`; use the project installer for the guidance.
+
+### Antigravity plugin
+
+Antigravity loads the plugin's skills and its `rules/AGENTS.md` guidance. Install it from a local checkout:
+
+```powershell
+agy plugin install C:\path\to\cstack\plugins\cstack
+agy plugin list
+```
+
+The plugin directory also carries the Claude Code manifest; the two manifests share the same skills. To update, pull the checkout and install again. If you already have the same skill names under `.agents/skills/` or `~/.gemini/config/`, remove one copy so both do not load.
+
+Installing the plugin and also running the project installer with guidance would load `AGENTS.md` twice in a project that has its own copy. Use the plugin for the guidance everywhere, or the installer per project, not both.
+
+### Project installer (guidance, Codex, Antigravity, or copied skills)
 
 Use this only if you want the always-on guidance in a project, or you use Codex. The installer adds cstack's `AGENTS.md` guidance as a marked section, copies the selected skill directories, and records ownership in `.cstack/manifest.json`. Existing text in project instruction files stays outside the managed section.
 
-The shared skill format is `SKILL.md` with `name` and `description` frontmatter. Codex discovers project skills under `.agents/skills/`; Claude Code discovers them under `.claude/skills/`. Claude Code can also read `AGENTS.md`, but cstack adds a `CLAUDE.md` import for the shared guidance.
+The shared skill format is `SKILL.md` with `name` and `description` frontmatter. Codex and Antigravity discover project skills under `.agents/skills/`; Claude Code discovers them under `.claude/skills/`. Claude Code can also read `AGENTS.md`, but cstack adds a `CLAUDE.md` import for the shared guidance.
 
 Files under a skill's `agents/` directory, such as `openai.yaml`, provide Codex-specific metadata. Keep the workflow itself in `SKILL.md` when both tools should use it.
 
@@ -88,7 +113,7 @@ py C:\path\to\cstack\scripts\cstack.py install C:\path\to\project --agent codex 
 py C:\path\to\cstack\scripts\cstack.py check C:\path\to\project
 ```
 
-Use `--agent claude` to copy skills into `.claude/skills/` and add a managed `@AGENTS.md` reference to `CLAUDE.md`. The default `codex` target uses `.agents/skills/`. `check` verifies the selected skill files are present in the target agent's skill directory and still match the installation manifest. It does not start an agent session, so use the target tool to confirm it discovers a newly installed skill.
+Use `--agent claude` to copy skills into `.claude/skills/` and add a managed `@AGENTS.md` reference to `CLAUDE.md`. The default `codex` target and the `antigravity` target both use `.agents/skills/`; Antigravity reads `AGENTS.md` natively. `check` verifies the selected skill files are present in the target agent's skill directory and still match the installation manifest. It does not start an agent session, so use the target tool to confirm it discovers a newly installed skill.
 
 Omit `--skills` to install guidance only, or use `--guidance none` to install skills without shared guidance. Skill names can be comma separated or supplied as separate arguments.
 

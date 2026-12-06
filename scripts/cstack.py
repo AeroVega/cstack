@@ -18,7 +18,7 @@ STATE_DIR = ".cstack"
 STATE_FILE = "manifest.json"
 JOURNAL_FILE = "transaction.json"
 MARKER = "cstack-managed"
-AGENT_SKILL_DIRS = {"codex": ".agents/skills", "claude": ".claude/skills"}
+AGENT_SKILL_DIRS = {"codex": ".agents/skills", "claude": ".claude/skills", "antigravity": ".agents/skills"}
 SKILLS_DIR = Path("plugins/cstack/skills")
 
 
