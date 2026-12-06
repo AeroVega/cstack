@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import importlib.machinery
+import importlib.util
+import json
 import subprocess
 import sys
 import tempfile
@@ -70,6 +73,52 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual((project / "AGENTS.md").read_bytes(), original_agents)
         self.assertEqual((project / "CLAUDE.md").read_bytes(), original_claude)
 
+    def test_antigravity_install_uses_workspace_skills_and_agents_guidance(self) -> None:
+        project = self.root / "antigravity-project"
+        project.mkdir()
+        original = b"# Project rules\n\nKeep local instructions.\n"
+        (project / "AGENTS.md").write_bytes(original)
+
+        self.run_cli("install", project, "--agent", "antigravity", "--skills", "engineering-design")
+
+        self.assertTrue((project / ".agents" / "skills" / "engineering-design" / "SKILL.md").is_file())
+        self.assertTrue((project / "AGENTS.md").read_bytes().startswith(original))
+        self.assertFalse((project / "CLAUDE.md").exists())
+        self.assertFalse((project / "GEMINI.md").exists())
+        self.run_cli("check", project)
+        self.run_cli("update", project, "--agent", "codex")
+        self.run_cli("check", project)
+        self.run_cli("remove", project)
+        self.assertEqual((project / "AGENTS.md").read_bytes(), original)
+
+    def test_antigravity_plugin_manifest_and_rules_match_the_source_guidance(self) -> None:
+        plugin = ROOT / "plugins" / "cstack"
+        manifest = json.loads((plugin / ".antigravity-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        claude = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["name"], plugin.name)
+        for key in ("name", "version", "description", "author", "homepage", "repository"):
+            self.assertEqual(manifest[key], claude[key], f"{key} differs between plugin manifests")
+        source = (ROOT / "AGENTS.md").read_bytes().replace(b"\r\n", b"\n")
+        shipped = (plugin / "rules" / "AGENTS.md").read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(shipped, source, "copy AGENTS.md to plugins/cstack/rules/AGENTS.md")
+
+    def test_pr_wait_lock_excludes_a_second_watcher_and_leaves_the_pid_readable(self) -> None:
+        loader = importlib.machinery.SourceFileLoader(
+            "pr_wait", str(ROOT / "plugins" / "cstack" / "skills" / "babysit-pr" / "scripts" / "pr-wait")
+        )
+        module = importlib.util.module_from_spec(importlib.util.spec_from_loader("pr_wait", loader))
+        loader.exec_module(module)
+        path = self.root / "watch.lock"
+        with open(path, "a+") as first, open(path, "a+") as second:
+            self.assertTrue(module.try_lock(first))
+            first.seek(0)
+            first.truncate()
+            first.write("4242")
+            first.flush()
+            self.assertFalse(module.try_lock(second))
+            second.seek(0)
+            self.assertEqual(second.read(), "4242")
+
     def test_agent_switch_removes_old_target_and_created_claude_file(self) -> None:
         project = self.root / "switch-project"
         project.mkdir()
@@ -113,7 +162,7 @@ class InstallerTests(unittest.TestCase):
             if path.is_dir() and (path / "SKILL.md").is_file()
         )
         skill_names = [path.name for path in sources]
-        for agent, skill_dir in (("codex", ".agents/skills"), ("claude", ".claude/skills")):
+        for agent, skill_dir in (("codex", ".agents/skills"), ("claude", ".claude/skills"), ("antigravity", ".agents/skills")):
             with self.subTest(agent=agent):
                 project = self.root / f"{agent}-check-project"
                 project.mkdir()
