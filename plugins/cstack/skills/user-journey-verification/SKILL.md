@@ -1,10 +1,10 @@
 ---
-name: project-verification
+name: user-journey-verification
 disable-model-invocation: false
-description: "Use when an application or service needs a repeatable way to exercise real user-visible behavior, or when its existing end-to-end verification instructions no longer match the project."
+description: "Use when a project needs a repeatable check of real user journeys through a running application or service, or its end-to-end verification instructions are stale."
 ---
 
-# Project Verification
+# User Journey Verification
 
 Identify the important user journeys, their observable outcomes, and the environment and test data each requires. Inspect existing project commands before proposing new checks. Favor deterministic, isolated scenarios with synthetic data and explicit setup and cleanup.
 

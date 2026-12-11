@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume Inherited Work"
+  short_description: "Continue inherited work or bring an aging PR current"
+  default_prompt: "Use $resume-inherited-work to inspect this inherited work, preserve its intent, and continue it in the requested way."
