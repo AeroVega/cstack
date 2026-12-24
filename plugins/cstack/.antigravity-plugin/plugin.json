@@ -1,8 +1,8 @@
 {
   "name": "cstack",
   "displayName": "cstack",
-  "version": "1.0.0",
-  "description": "A personal collection of focused agent skills and project workflows.",
+  "version": "2.0.0",
+  "description": "My copy of tstack: pull request and review skills, run only when invoked.",
   "author": {
     "name": "Connie Childs",
     "url": "https://github.com/AeroVega"

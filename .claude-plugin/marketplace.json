@@ -9,7 +9,7 @@
     {
       "name": "cstack",
       "source": "./plugins/cstack",
-      "description": "Focused skills and workflows for planning, engineering, verification, writing, and collaboration."
+      "description": "My copy of tstack: pull request and review skills, run only when invoked."
     }
   ]
 }
