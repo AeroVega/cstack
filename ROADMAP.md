@@ -10,4 +10,4 @@ cstack is customized to me. Any public use is incidental; other people should ex
 
 ## Priorities
 
-1. **Keep improving the stack from actual use.** Treat this as an ongoing practice for both the user and the agent in projects where cstack is installed. Use repeated friction, missed skill triggers, conflicting instructions, and corrections as evidence for refining, combining, or removing guidance and skills. Keep the collection focused on workflows that help across my projects.
+1. **Keep improving the stack from actual use.** Treat this as an ongoing practice for both the user and the agent in projects where cstack is installed. Use repeated friction, conflicting instructions, and corrections as evidence for refining, combining, or removing guidance and skills. Keep the collection focused on workflows that help across my projects.
