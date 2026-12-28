@@ -45,6 +45,7 @@ Antigravity, from a local checkout:
 
 ```
 agy plugin install C:\path\to\cstack\plugins\cstack
+agy plugin install /path/to/cstack/plugins/cstack
 ```
 
 The Antigravity plugin also loads [`rules/AGENTS.md`](plugins/cstack/rules/AGENTS.md), a copy of the root [`AGENTS.md`](AGENTS.md). Keep the two identical.
